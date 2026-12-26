@@ -55,9 +55,7 @@ const defineTestsSSR = (): void => {
                 children: React.ReactNode;
             }> = ({ children }) => <>{children}</>;
 
-            const Providers = composeProviders([
-                Passthrough,
-            ]);
+            const Providers = composeProviders([Passthrough]);
 
             const text = "ssr-bare" as const;
 
@@ -80,9 +78,7 @@ const defineTestsSSR = (): void => {
 
             const text = "ssr-optional" as const;
 
-            const Providers = composeProviders([
-                OptionalPassthrough,
-            ]);
+            const Providers = composeProviders([OptionalPassthrough]);
 
             const Component = (): React.JSX.Element => (
                 <Providers>
@@ -118,7 +114,9 @@ const defineTestsSSR = (): void => {
 
                 return (
                     <span>
-                        {theme}-{i18n}
+                        {theme}
+                        {"-"}
+                        {i18n}
                     </span>
                 );
             };
@@ -165,7 +163,7 @@ const defineTestsSSR = (): void => {
 
                 return (
                     <span>
-                        {String(theme)}
+                        {theme}
                         {i18n}
                         {String(auth)}
                     </span>
@@ -205,7 +203,9 @@ const defineTestsSSR = (): void => {
 
                 return (
                     <span>
-                        {theme}-{text}
+                        {theme}
+                        {"-"}
+                        {text}
                     </span>
                 );
             };

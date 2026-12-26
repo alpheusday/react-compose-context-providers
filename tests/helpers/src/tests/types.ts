@@ -16,20 +16,13 @@ const defineTestsTypes = (): void => {
     describe("composeProviders types", (): void => {
         it("accepts bare components", (): void => {
             expectTypeOf(
-                composeProviders([
-                    ThemeCtx.Provider,
-                    LabelProvider,
-                ]),
+                composeProviders([ThemeCtx.Provider, LabelProvider]),
             ).toBeFunction();
         });
 
         it("accepts a single-element tuple", (): void => {
             expectTypeOf(
-                composeProviders([
-                    [
-                        ThemeCtx.Provider,
-                    ],
-                ]),
+                composeProviders([[ThemeCtx.Provider]]),
             ).toBeFunction();
         });
 

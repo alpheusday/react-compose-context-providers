@@ -1,8 +1,9 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsc"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
+tsrs := "pnpm exec tsrs"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -26,7 +27,7 @@ i:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
 # Lint code with ls-lint
 ls-lint:
@@ -39,19 +40,23 @@ lslint: ls-lint
 typos:
     typos
 
-# Lint code with TypeScript Compiler
-tsc:
-    cd ./{{pkg}} && {{tsc}} --noEmit
-    cd ./{{test_helpers}} && {{tsc}} --noEmit
-    cd ./{{test_18}} && {{tsc}} --noEmit
-    cd ./{{test_19}} && {{tsc}} --noEmit
+# Type check code with tsrs
+typecheck:
+    {{tsrs}} -p ./{{pkg}} --noEmit
+    {{tsrs}} -p ./{{test_helpers}} --noEmit
+    {{tsrs}} -p ./{{test_18}} --noEmit
+    {{tsrs}} -p ./{{test_19}} --noEmit
 
-# Lint code
-lint: lslint typos tsc
+# Lint code with Oxlint
+lint:
+    {{oxlint}} --fix --fix-suggestions --fix-dangerously
 
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+# Check code with Oxlint
+lint-check:
+    {{oxlint}}
+
+# Check code
+check: build build-test fmt lslint typos typecheck lint-check test
 
 # Build package
 build:
@@ -71,9 +76,6 @@ test-19: build-test build
 
 # Test package
 test: test-18 test-19
-
-# Check code
-check: fmt build build-test lint test
 
 # Publish package with dev tag as dry-run
 publish-dev-try:

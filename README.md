@@ -33,8 +33,8 @@ import type { ComposedProviders } from "react-compose-context-providers";
 
 import { composeProviders } from "react-compose-context-providers";
 
-import { ThemeProvider } from "./contexts/theme";
 import { LocaleProvider } from "./contexts/locale";
+import { ThemeProvider } from "./contexts/theme";
 
 const Providers: ComposedProviders = composeProviders([
     [
