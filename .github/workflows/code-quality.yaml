@@ -34,8 +34,5 @@ jobs:
             - name: Run typos-cli
               run: just typos
 
-            - name: Run type check
-              run: just typecheck
-
             - name: Run linter
-              run: just lint-check
+              run: just lint

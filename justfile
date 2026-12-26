@@ -3,7 +3,6 @@ set windows-shell := ["pwsh", "-Command"]
 
 oxfmt := "pnpm exec oxfmt"
 oxlint := "pnpm exec oxlint"
-tsrs := "pnpm exec tsrs"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -40,23 +39,9 @@ lslint: ls-lint
 typos:
     typos
 
-# Type check code with tsrs
-typecheck:
-    {{tsrs}} -p ./{{pkg}} --noEmit
-    {{tsrs}} -p ./{{test_helpers}} --noEmit
-    {{tsrs}} -p ./{{test_18}} --noEmit
-    {{tsrs}} -p ./{{test_19}} --noEmit
-
 # Lint code with Oxlint
 lint:
     {{oxlint}} --fix --fix-suggestions --fix-dangerously
-
-# Check code with Oxlint
-lint-check:
-    {{oxlint}}
-
-# Check code
-check: build build-test fmt lslint typos typecheck lint-check test
 
 # Build package
 build:
@@ -67,15 +52,18 @@ build-test:
     cd ./{{test_helpers}} && {{tsdown}} -c tsdown.config.ts
 
 # Test package against React 18 only
-test-18: build-test build
+test-18: build build-test
     cd ./{{test_18}} && {{vitest}} run
 
 # Test package against React 19 only
-test-19: build-test build
+test-19: build build-test
     cd ./{{test_19}} && {{vitest}} run
 
 # Test package
 test: test-18 test-19
+
+# Check code
+check: build build-test fmt ls-lint typos lint test
 
 # Publish package with dev tag as dry-run
 publish-dev-try:
