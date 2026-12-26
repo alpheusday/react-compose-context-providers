@@ -11,6 +11,7 @@ allowBuilds:
 
 catalogs:
     dev:
+        "@types/node": ^26.6.12
         "@types/react": ^18.0.0
         react: 18.0.0
     peer:
@@ -19,7 +20,8 @@ catalogs:
         "@testing-library/dom": ^10.4.2
         "@testing-library/react": ^16.3.3
         happy-dom: ^21.0.4
-        vitest: ^5
+        vite: ^8.4.6
+        vitest: ^5.1.2
     react18:
         "@types/react": ^18.0.0
         "@types/react-dom": ^18.0.0
@@ -35,3 +37,8 @@ minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
     - "@apst/*"
+    - "@rolldown/*"
+    - "rolldown"
+    - "rolldown-plugin-dts"
+    - "@tsdown/*"
+    - "tsdown"

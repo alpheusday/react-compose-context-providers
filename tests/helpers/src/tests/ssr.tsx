@@ -1,3 +1,5 @@
+import type { ComposedProviders } from "react-compose-context-providers";
+
 import * as React from "react";
 import { composeProviders } from "react-compose-context-providers";
 import { renderToString } from "react-dom/server";
@@ -8,7 +10,7 @@ import { AuthCtx, I18nCtx, ThemeCtx } from "#/contexts";
 const defineTestsSSR = (): void => {
     describe("composeProviders SSR", (): void => {
         it("renders children unchanged with no providers", (): void => {
-            const Providers = composeProviders([]);
+            const Providers: ComposedProviders = composeProviders([]);
 
             const text = "ssr-empty" as const;
 
@@ -24,7 +26,7 @@ const defineTestsSSR = (): void => {
         });
 
         it("renders with a single provider", (): void => {
-            const Providers = composeProviders([
+            const Providers: ComposedProviders = composeProviders([
                 [
                     ThemeCtx.Provider,
                     {
@@ -55,7 +57,7 @@ const defineTestsSSR = (): void => {
                 children: React.ReactNode;
             }> = ({ children }) => <>{children}</>;
 
-            const Providers = composeProviders([
+            const Providers: ComposedProviders = composeProviders([
                 Passthrough,
             ]);
 
@@ -80,7 +82,7 @@ const defineTestsSSR = (): void => {
 
             const text = "ssr-optional" as const;
 
-            const Providers = composeProviders([
+            const Providers: ComposedProviders = composeProviders([
                 OptionalPassthrough,
             ]);
 
@@ -96,7 +98,7 @@ const defineTestsSSR = (): void => {
         });
 
         it("renders provider-fed values with renderToString", (): void => {
-            const Providers = composeProviders([
+            const Providers: ComposedProviders = composeProviders([
                 [
                     ThemeCtx.Provider,
                     {
@@ -118,7 +120,9 @@ const defineTestsSSR = (): void => {
 
                 return (
                     <span>
-                        {theme}-{i18n}
+                        {theme}
+                        {"-"}
+                        {i18n}
                     </span>
                 );
             };
@@ -135,7 +139,7 @@ const defineTestsSSR = (): void => {
         });
 
         it("propagates context through three nested providers", (): void => {
-            const Providers = composeProviders([
+            const Providers: ComposedProviders = composeProviders([
                 [
                     ThemeCtx.Provider,
                     {
@@ -165,7 +169,7 @@ const defineTestsSSR = (): void => {
 
                 return (
                     <span>
-                        {String(theme)}
+                        {theme}
                         {i18n}
                         {String(auth)}
                     </span>
@@ -188,7 +192,7 @@ const defineTestsSSR = (): void => {
                 children: React.ReactNode;
             }> = ({ children }) => <>{children}</>;
 
-            const Providers = composeProviders([
+            const Providers: ComposedProviders = composeProviders([
                 Passthrough,
                 [
                     ThemeCtx.Provider,
@@ -205,7 +209,9 @@ const defineTestsSSR = (): void => {
 
                 return (
                     <span>
-                        {theme}-{text}
+                        {theme}
+                        {"-"}
+                        {text}
                     </span>
                 );
             };

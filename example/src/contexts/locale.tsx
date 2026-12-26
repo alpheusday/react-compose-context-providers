@@ -21,13 +21,16 @@ const LocaleContextProvider = (
         props.defaultLocale ?? "en",
     );
 
+    const value: LocaleContextType = React.useMemo<LocaleContextType>(
+        (): LocaleContextType => ({
+            locale,
+            setLocale,
+        }),
+        [locale],
+    );
+
     return (
-        <LocaleContext.Provider
-            value={{
-                locale,
-                setLocale,
-            }}
-        >
+        <LocaleContext.Provider value={value}>
             {props.children}
         </LocaleContext.Provider>
     );

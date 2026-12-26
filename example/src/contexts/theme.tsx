@@ -28,25 +28,26 @@ const ThemeContextProvider = (
     React.useEffect((): void => {
         if (mode === "system") {
             setTheme(
-                window.matchMedia("(prefers-color-scheme: dark)").matches
+                globalThis.matchMedia("(prefers-color-scheme: dark)").matches
                     ? "dark"
                     : "light",
             );
         } else {
             setTheme(mode);
         }
-    }, [
-        mode,
-    ]);
+    }, [mode]);
+
+    const value: ThemeContextType = React.useMemo<ThemeContextType>(
+        (): ThemeContextType => ({
+            theme,
+            mode,
+            setMode,
+        }),
+        [theme, mode],
+    );
 
     return (
-        <ThemeContext.Provider
-            value={{
-                theme,
-                mode,
-                setMode,
-            }}
-        >
+        <ThemeContext.Provider value={value}>
             {props.children}
         </ThemeContext.Provider>
     );

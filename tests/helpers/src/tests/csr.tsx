@@ -86,9 +86,7 @@ const defineTestsCSR = (): void => {
             }> = ({ children }) => <>{children}</>;
 
             const Providers: ComposedProviders = composeProviders([
-                [
-                    Passthrough,
-                ],
+                [Passthrough],
             ]);
 
             const text = "passthrough" as const;
@@ -154,7 +152,9 @@ const defineTestsCSR = (): void => {
 
                 return (
                     <span>
-                        {theme}-{i18n}
+                        {theme}
+                        {"-"}
+                        {i18n}
                     </span>
                 );
             };
@@ -201,7 +201,7 @@ const defineTestsCSR = (): void => {
 
                 return (
                     <span>
-                        {String(theme)}
+                        {theme}
                         {i18n}
                         {String(auth)}
                     </span>
@@ -241,7 +241,9 @@ const defineTestsCSR = (): void => {
 
                 return (
                     <span>
-                        {theme}-{text}
+                        {theme}
+                        {"-"}
+                        {text}
                     </span>
                 );
             };
@@ -270,7 +272,7 @@ const defineTestsCSR = (): void => {
             const Providers: ComposedProviders = composeProviders([
                 [
                     OptionalProvider,
-                    undefined as unknown as Record<string, unknown>,
+                    void 0 as unknown as Record<string, unknown>,
                 ],
             ]);
 
@@ -292,12 +294,7 @@ const defineTestsCSR = (): void => {
         });
 
         it("passes only the specified props to each provider", () => {
-            const callLog: Array<
-                [
-                    string,
-                    string,
-                ]
-            > = [];
+            const callLog: Array<[string, string]> = [];
 
             const Tracker: React.Context<string> =
                 React.createContext<string>("none");
@@ -324,10 +321,7 @@ const defineTestsCSR = (): void => {
             const Display = (): React.JSX.Element => {
                 const value: string = React.useContext(Tracker);
 
-                callLog.push([
-                    "read",
-                    value,
-                ]);
+                callLog.push(["read", value]);
 
                 return <span>{value}</span>;
             };
@@ -341,12 +335,7 @@ const defineTestsCSR = (): void => {
             render(<Component />);
 
             expect(screen.getByText("second")).toBeDefined();
-            expect(callLog).toStrictEqual([
-                [
-                    "read",
-                    "second",
-                ],
-            ]);
+            expect(callLog).toStrictEqual([["read", "second"]]);
         });
 
         it("renders the same provider repeated with identical props", (): void => {
@@ -405,7 +394,7 @@ const defineTestsCSR = (): void => {
                     mountCount += 1;
                 }, []);
 
-                return <span>stable</span>;
+                return <span>{"stable"}</span>;
             };
 
             const Parent = (props: { label: string }): React.JSX.Element => (
@@ -415,9 +404,9 @@ const defineTestsCSR = (): void => {
                 </Providers>
             );
 
-            const { rerender } = render(<Parent label="one" />);
+            const { rerender } = render(<Parent label={"one"} />);
 
-            rerender(<Parent label="two" />);
+            rerender(<Parent label={"two"} />);
 
             expect(screen.getByText("stable")).toBeDefined();
             expect(screen.getByText("two")).toBeDefined();

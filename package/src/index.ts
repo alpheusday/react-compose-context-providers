@@ -22,17 +22,10 @@ type ProviderEntry<T> =
     T extends ProviderComponent
         ? T
         : // [Component]
-          T extends [
-                infer C extends ProviderComponent,
-            ]
-          ? [
-                C,
-            ]
+          T extends [infer C extends ProviderComponent]
+          ? [C]
           : // [Component, Props]
-            T extends [
-                  infer C extends ProviderComponent,
-                  infer P,
-              ]
+            T extends [infer C extends ProviderComponent, infer P]
             ? P extends ProviderProps<C>
                 ? // Valid: all props match the component's expected shape
                   T
@@ -103,18 +96,11 @@ type ComposedProviders = (props: ComposedProvidersProps) => React.ReactNode;
 const composeProviders = <
     const T extends readonly (
         | ProviderComponent
-        | [
-              ProviderComponent,
-          ]
-        | [
-              ProviderComponent,
-              Record<string, unknown>,
-          ]
+        | [ProviderComponent]
+        | [ProviderComponent, Record<string, unknown>]
     )[],
 >(
-    providers: [
-        ...ProviderEntries<T>,
-    ],
+    providers: [...ProviderEntries<T>],
 ): ComposedProviders => {
     return (props: ComposedProvidersProps): React.ReactNode => {
         return providers.reduceRight(
@@ -126,14 +112,8 @@ const composeProviders = <
                     ProviderComponent,
                     Record<string, unknown> | undefined,
                 ] = Array.isArray(entry)
-                    ? [
-                          entry[0],
-                          entry[1],
-                      ]
-                    : [
-                          entry,
-                          void 0,
-                      ];
+                    ? [entry[0], entry[1]]
+                    : [entry, void 0];
 
                 return React.createElement(
                     normalized[0],

@@ -1,8 +1,8 @@
 set shell := ["bash", "-cu"]
 set windows-shell := ["pwsh", "-Command"]
 
-tsc := "pnpm exec tsc"
-biome := "pnpm exec biome"
+oxfmt := "pnpm exec oxfmt"
+oxlint := "pnpm exec oxlint"
 tsdown := "pnpm exec tsdown"
 vitest := "pnpm exec vitest"
 typedoc := "pnpm exec typedoc"
@@ -26,7 +26,7 @@ i:
 
 # Format code
 fmt:
-    {{biome}} check --write .
+    {{oxfmt}}
 
 # Lint code with ls-lint
 ls-lint:
@@ -39,19 +39,9 @@ lslint: ls-lint
 typos:
     typos
 
-# Lint code with TypeScript Compiler
-tsc:
-    cd ./{{pkg}} && {{tsc}} --noEmit
-    cd ./{{test_helpers}} && {{tsc}} --noEmit
-    cd ./{{test_18}} && {{tsc}} --noEmit
-    cd ./{{test_19}} && {{tsc}} --noEmit
-
-# Lint code
-lint: lslint typos tsc
-
-# Lint code with Biome
-lint-biome:
-    {{biome}} lint .
+# Lint code with Oxlint
+lint:
+    {{oxlint}}
 
 # Build package
 build:
@@ -62,18 +52,18 @@ build-test:
     cd ./{{test_helpers}} && {{tsdown}} -c tsdown.config.ts
 
 # Test package against React 18 only
-test-18: build-test build
+test-18: build build-test
     cd ./{{test_18}} && {{vitest}} run
 
 # Test package against React 19 only
-test-19: build-test build
+test-19: build build-test
     cd ./{{test_19}} && {{vitest}} run
 
 # Test package
 test: test-18 test-19
 
 # Check code
-check: fmt build build-test lint test
+check: build build-test fmt ls-lint typos lint test
 
 # Publish package with dev tag as dry-run
 publish-dev-try:
