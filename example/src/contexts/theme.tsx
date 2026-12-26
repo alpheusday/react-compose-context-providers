@@ -20,19 +20,25 @@ type ThemeContextProviderProps = {
 const ThemeContextProvider = (
     props: ThemeContextProviderProps,
 ): React.JSX.Element => {
+    const [theme, setTheme] = React.useState<Theme>("light");
     const [mode, setMode] = React.useState<ThemeMode>(
         props.defaultMode ?? "system",
     );
 
-    const theme: Theme =
-        mode === "system"
-            ? globalThis.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light"
-            : mode;
+    React.useEffect((): void => {
+        if (mode === "system") {
+            setTheme(
+                globalThis.matchMedia("(prefers-color-scheme: dark)").matches
+                    ? "dark"
+                    : "light",
+            );
+        } else {
+            setTheme(mode);
+        }
+    }, [mode]);
 
-    const value = React.useMemo<ThemeContextType>(
-        () => ({
+    const value: ThemeContextType = React.useMemo<ThemeContextType>(
+        (): ThemeContextType => ({
             theme,
             mode,
             setMode,

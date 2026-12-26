@@ -41,7 +41,7 @@ typos:
 
 # Lint code with Oxlint
 lint:
-    {{oxlint}} --fix --fix-suggestions --fix-dangerously
+    {{oxlint}}
 
 # Build package
 build:

@@ -18,6 +18,13 @@ export default defineConfig(
                     "unicorn/consistent-function-scoping": "off",
                 },
             },
+            {
+                files: ["example/src/contexts/theme.tsx"],
+                rules: {
+                    // The effect applies the system preference after mount so server rendering stays at "light".
+                    "react/set-state-in-effect": "off",
+                },
+            },
         ],
     },
     [commonPreset(), nodePreset(), reactPreset(), jsxPreset(), vitestPreset()],
